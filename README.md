@@ -90,6 +90,7 @@ The tool provides detailed iteration reports showing progress across three indep
 ### Optional arguments
 * `-o PATH`: output directory for optimized schemes (default: `schemes`);
 * `--count N`: number of parallel reducers (default: `8`);
+* `--threads N`: number of OpenMP threads;
 * `--part-initialization-rate R`: probability of partial initialization from best solution (default: `0.3`);
 * `--start-additions N`: upper bound for optimality check (default: `0`);
 * `--max-no-improvements N`: maximum iterations without improvement (default: `3`);

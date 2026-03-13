@@ -1,7 +1,8 @@
 #include "scheme_reducer.h"
 
-SchemeReducer::SchemeReducer(int count, const std::string path, const StrategyWeights &strategyWeights, int seed) : uniformDistribution(0.0, 1.0) {
+SchemeReducer::SchemeReducer(int count, int threads, const std::string path, const StrategyWeights &strategyWeights, int seed) : uniformDistribution(0.0, 1.0) {
     this->count = count;
+    this->threads = threads;
     this->path = path;
     this->strategyWeights = strategyWeights;
 
@@ -121,7 +122,7 @@ bool SchemeReducer::parseScheme(const Scheme &scheme) {
 }
 
 void SchemeReducer::reduceIteration(int iteration, double partialInitializationRate) {
-    #pragma omp parallel for
+    #pragma omp parallel for num_threads(threads)
     for (int i = 0; i < count; i++) {
         auto& generator = generators[omp_get_thread_num()];
 
@@ -136,7 +137,7 @@ void SchemeReducer::reduceIteration(int iteration, double partialInitializationR
         }
     }
 
-    #pragma omp parallel for collapse(2)
+    #pragma omp parallel for collapse(2) num_threads(threads)
     for (int i = 0; i < count; i++)
         for (int j = 0; j < 3; j++)
             uvw[j][i].reduce(generators[omp_get_thread_num()]);

@@ -18,6 +18,7 @@ class SchemeReducer {
     int dimension[3];
     int rank;
     int count;
+    int threads;
 
     std::string path;
     std::vector<AdditionReducer> uvw[3];
@@ -37,7 +38,7 @@ class SchemeReducer {
 
     std::uniform_real_distribution<double> uniformDistribution;
 public:
-    SchemeReducer(int count, const std::string path, const StrategyWeights &strategyWeights, int seed);
+    SchemeReducer(int count, int threads, const std::string path, const StrategyWeights &strategyWeights, int seed);
 
     bool initialize(std::istream &is);
     void reduce(int maxNoImprovements, int startAdditions, double partialInitializationRate, int topCount = 10);
